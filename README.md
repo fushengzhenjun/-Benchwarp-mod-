@@ -1,3 +1,73 @@
+# 长椅传送 BenchWarp · 地图长椅传送 MapBenchWarp
+
+《空洞骑士：丝之歌》的两个独立 BepInEx 插件。前者把长椅清单搬进 ESC 菜单，后者只在地图界面加一层鼠标操作。
+
+![BenchWarp 长椅传送](https://raw.githubusercontent.com/fushengzhenjun/-Benchwarp-mod-/main/benchwarp-header.png)
+
+## 1. 长椅传送（椅子传送）· BenchWarp 0.8.0
+
+- 在游戏原生 ESC 菜单里展开长椅清单，不遮挡画面
+- 80 张固定长椅，点击即传送：写复活点 → 存档 → 重载 → 直接坐在目标长椅上
+- 三种布局（列表 / 网格 / 分栏）、极简模式、11 种语言、22 套配色
+- 逐存档的探索记忆、悬停目的地预览、一个可召回的临时长椅
+- 0.8.0 新增：地图界面鼠标层（按住左键拖动地图、点长椅图钉传送）
+
+![BenchWarp 列表](https://raw.githubusercontent.com/fushengzhenjun/-Benchwarp-mod-/main/benchwarp-list-light.png)
+![BenchWarp 深色](https://raw.githubusercontent.com/fushengzhenjun/-Benchwarp-mod-/main/benchwarp-list-dark.png)
+
+下载：Nexus 1449 · Thunderstore BenchWarp · CurseForge 1849571
+
+## 2. 地图长椅传送 · MapBenchWarp 0.1.0
+
+只做地图层的轻量版，给不想换掉 ESC 菜单的人。
+
+- 地图打开时才出现鼠标指针，关掉地图立刻交还；左键攻击、ESC、对话都保持原生
+- 按住左键拖动平移地图，松手不传送（移动超过 6 像素才判定为拖动）
+- 悬停长椅图钉显示金色光圈与「已选中：长椅名 / 点击传送」，单击即传送
+- 传送后地图只显示边框（全黑）时，按一次空格恢复
+- 装了 BenchWarp 0.8.0 时自动停用自己，不抢同一层输入
+
+![MapBenchWarp 地图长椅传送](https://raw.githubusercontent.com/fushengzhenjun/-Benchwarp-mod-/main/mapwarp-header.png)
+![地图长椅图钉](https://raw.githubusercontent.com/fushengzhenjun/-Benchwarp-mod-/main/mapwarp-map-pin.jpg)
+
+下载：Nexus 1450 · Thunderstore MapBenchWarp · CurseForge 1850931
+
+## 安装
+
+1. 先装 BepInExPack for Silksong（BepInEx 5）
+2. 把压缩包解压到游戏根目录（与 Hollow Knight Silksong.exe 同级）
+3. 启动游戏
+
+BenchWarp 解压后：BepInEx/plugins/BenchScan/BenchScan.dll
+MapBenchWarp 解压后：BepInEx/plugins/MapWarp/MapWarp.dll
+
+## 共存规则
+
+- 只用 ESC 清单 → 装 BenchWarp
+- 只要地图传送 → 装 MapBenchWarp
+- 两个都装 → MapBenchWarp 自动停用，日志会写 disabled: 长椅传送（椅子传送） already provides the map layer
+
+## 日志与排查
+
+看 BepInEx/LogOutput.log：
+
+- (UGUI/pause menu) loaded ... 0.8.0
+- Map mouse drag attached to Game_Map_Hornet(Clone)
+- Map pin catalog: ... MapPin
+- Map bench click warp: ... target=...
+
+如果只有 ESC 清单、地图没反应：先确认装的是 0.8.0。0.7.x 没有地图层，只有 0.8.0 才带地图鼠标与图钉传送。
+
+## 存档提醒
+
+传送会改写当前存档的复活点，首次使用前请备份：
+%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong
+
+## 关于旧内容
+
+仓库里原有的 zh.json 和 BepInEx/plugins/homothety-Benchwarp/languages 是早期给 homothety 的 Benchwarp 做的简体中文语言包，保留不动；两个 mod 的发布文件在 Releases 里。
+
+License 见 LICENSE。
 # 简体中文
 
 本仓库为《空洞骑士：丝之歌》（*Hollow Knight: Silksong*）长椅传送 Mod **Benchwarp** 提供**简体中文语言包**。
